@@ -496,6 +496,7 @@ html,body{height:100%;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic N
 .card-t{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:14px}
 /* ── TABLE ── */
 .tw{overflow-x:auto}
+.table-fit-content :is(th,td){white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:17px}
 thead th{background:var(--navy);color:#fff;padding:13px 11px;text-align:center;
   font-weight:700;font-size:16px;white-space:nowrap}
@@ -1551,12 +1552,12 @@ canvas.chart-canvas{width:100%!important;height:100%!important}
                 <span style="display:inline-block;margin-top:7px;padding:2px 8px;border-radius:50px;font-size:10px;font-weight:800;background:var(--mint-bg);color:var(--mint);white-space:nowrap" id="sp-26-revenue-badge">—</span>
               </div>
               <div style="background:var(--white);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);border-top:3px solid var(--mint);min-width:0;display:flex;flex-direction:column">
-                <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap">9월 이익</div>
+                <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap">이익</div>
                 <div style="font-size:23px;font-weight:900;color:var(--navy-dk);margin-top:6px;white-space:nowrap" id="sp-26-profit">—</div>
                 <span style="display:inline-block;margin-top:7px;padding:2px 8px;border-radius:50px;font-size:10px;font-weight:800;background:var(--mint-bg);color:var(--mint);white-space:nowrap" id="sp-26-profit-badge">—</span>
               </div>
               <div style="background:var(--white);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);border-top:3px solid var(--gold);min-width:0;display:flex;flex-direction:column">
-                <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap">9월 연간추정</div>
+                <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap">이익 연간 증감</div>
                 <div style="font-size:23px;font-weight:900;color:var(--navy-dk);margin-top:6px;white-space:nowrap" id="sp-26-yearly">—</div>
                 <span style="display:inline-block;margin-top:7px;padding:2px 8px;border-radius:50px;font-size:10px;font-weight:800;background:var(--gold-bg);color:var(--gold);white-space:nowrap" id="sp-26-yearly-badge">—</span>
               </div>
@@ -1582,22 +1583,22 @@ canvas.chart-canvas{width:100%!important;height:100%!important}
           <span style="display:inline-block;width:14px;border-top:1.5px dashed #E24B4A"></span>25년평균 기준선
         </div>
         <div class="card-t" style="font-size:12px">🏢 회사 그룹별 현황</div>
-        <div class="tw"><table style="table-layout:fixed;width:100%">
+        <div class="tw"><table class="table-fit-content">
           <colgroup>
             <col style="width:15%">
             <col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%">
-            <col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8.5%">
+            <col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:7.5%"><col style="width:7.5%">
           </colgroup>
           <thead>
-            <tr><th rowspan="3" style="text-align:left;padding-left:14px">거점도매</th><th colspan="6">매출</th><th colspan="5">이익</th></tr>
-            <tr><th style="background:var(--navy-soft)">25년</th><th colspan="4">26년</th><th rowspan="2" style="background:var(--mint)">증감</th><th style="background:var(--navy-soft)">25년</th><th colspan="3">26년</th><th rowspan="2" style="background:var(--mint)">증감</th></tr>
-            <tr><th style="background:var(--navy-soft)">평균</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th style="background:var(--navy-soft)">평균</th><th>7월</th><th>8월</th><th>9월</th></tr>
+            <tr><th rowspan="3" style="text-align:left;padding-left:14px">거점도매</th><th colspan="6">매출</th><th colspan="6">이익</th></tr>
+            <tr><th style="background:var(--navy-soft)">25년</th><th colspan="4">26년</th><th rowspan="2" style="background:var(--mint)">증감</th><th style="background:var(--navy-soft)">25년</th><th colspan="4">26년</th><th rowspan="2" style="background:var(--mint)">증감</th></tr>
+            <tr><th style="background:var(--navy-soft)">평균</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th><th style="background:var(--navy-soft)">평균</th><th>7월</th><th>8월</th><th>9월</th><th>10월</th></tr>
           </thead>
-          <tbody id="sp-group-tbody"><tr><td colspan="12"><div class="empty"><p>데이터 없음</p></div></td></tr></tbody>
+          <tbody id="sp-group-tbody"><tr><td colspan="13"><div class="empty"><p>데이터 없음</p></div></td></tr></tbody>
         </table></div>
-        <p style="font-size:11px;color:var(--gray-500);margin-top:8px">10월 매출은 엑셀의 해당 행 기준입니다. 백제약품 그룹과 전체 합계는 지점 합산액보다 각각 0.1억원 낮습니다.</p>
+        <p style="font-size:11px;color:var(--gray-500);margin-top:8px">회사 그룹별 현황은 새 엑셀의 합계 시트 기준입니다. 거점도매별 현황은 기존 거점 자료 기준입니다.</p>
         <div class="card-t" style="font-size:12px;margin-top:16px">📍 거점도매별 현황</div>
-        <div class="tw"><table style="table-layout:fixed;width:100%">
+        <div class="tw"><table class="table-fit-content">
           <colgroup>
             <col style="width:15%">
             <col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%">
@@ -1672,7 +1673,7 @@ canvas.chart-canvas{width:100%!important;height:100%!important}
           </select>
           <span id="res-count" style="font-size:12px;color:var(--gray-400);margin-left:4px;align-self:center"></span>
         </div>
-        <div class="tw"><table style="table-layout:fixed;width:100%">
+        <div class="tw"><table class="table-fit-content">
           <colgroup>
             <col style="width:14%">
             <col style="width:22%">
@@ -2179,7 +2180,7 @@ canvas.chart-canvas{width:100%!important;height:100%!important}
         <div id="claim-result" style="display:none;margin-top:14px">
           <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px">집계 결과 미리보기</div>
           <div class="tw">
-            <table style="table-layout:fixed;width:100%">
+            <table class="table-fit-content">
               <colgroup>
                 <col style="width:5%"><col style="width:17%"><col style="width:8%">
                 <col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%">
@@ -2476,18 +2477,211 @@ const SALES_PROFIT_DATA={
  }
 };
 const SP_GROUP_ORDER=["백제약품","인천약품","복산나이스","유진약품","아이팜코리아","이지메디컴"];
-function aggregateGroup(groupName){
-  const members=SALES_PROFIT_DATA.rows.filter(r=>r.group===groupName);
-  const sum=(field,key)=>members.reduce((s,r)=>s+(r[field][key]||0),0);
-  const keys=["avg25","m09","m08","m07","m06","m05","m04"];
-  const revenue={}; keys.forEach(k=>revenue[k]=sum("revenue",k));
-  revenue.m10=groupName==="백제약품"?380.49671034:sum("revenue","m10");
-  const profit={}; keys.forEach(k=>profit[k]=sum("profit",k));
-  profit.yearlyEst25=sum("profit","yearlyEst25");
-  profit.yearlyEst26=sum("profit","yearlyEst26");
-  profit.growth=profit.yearlyEst25?(profit.yearlyEst26-profit.yearlyEst25)/profit.yearlyEst25:null;
-  return {name:groupName,revenue,profit,memberCount:members.length};
-}
+const PARTNER_GROUP_FINANCIALS={
+  "백제약품": {
+    "name": "백제약품",
+    "revenue": {
+      "avg25": 226.96286522916668,
+      "m10": 519.169617,
+      "m09": 500.54441155999996,
+      "m08": 486.66450769999994,
+      "m07": 526.43811813,
+      "m06": 355.80485519,
+      "m05": 404.69570615,
+      "m04": 409.72627516999995,
+      "monthlyChange": 292.2067517708333,
+      "annualChange": 3506.4810212499997,
+      "growth": 1.2874650285886604
+    },
+    "profit": {
+      "avg25": 4.214071630729167,
+      "m10": 9.0945729965,
+      "m09": 8.69851962825,
+      "m08": 8.438826560499999,
+      "m07": 9.082083526249999,
+      "m06": 9.010989849,
+      "m05": 7.95651391475,
+      "m04": 8.09027814025,
+      "monthlyChange": 4.880501365770833,
+      "annualChange": 58.566016389249995,
+      "growth": 1.1581439029612204
+    }
+  },
+  "복산나이스": {
+    "name": "복산나이스",
+    "revenue": {
+      "avg25": 173.0105970875,
+      "m10": 384.65860248,
+      "m09": 400.32748513999996,
+      "m08": 345.05245333000005,
+      "m07": 333.45309422,
+      "m06": 318.30855868000003,
+      "m05": 207.17228219000003,
+      "m04": 188.91845921000004,
+      "monthlyChange": 211.6480053925,
+      "annualChange": 2539.7760647100004,
+      "growth": 1.2233239405876346
+    },
+    "profit": {
+      "avg25": 2.8427649271875,
+      "m10": 5.814045555249999,
+      "m09": 5.9614071425,
+      "m08": 5.58891777375,
+      "m07": 5.13424150425,
+      "m06": 5.075735760750001,
+      "m05": 3.5727247217500007,
+      "m04": 3.0996291472500004,
+      "monthlyChange": 2.971280628062499,
+      "annualChange": 35.65536753674999,
+      "growth": 1.0452079943881065
+    }
+  },
+  "인천약품": {
+    "name": "인천약품",
+    "revenue": {
+      "avg25": 58.003053793333336,
+      "m10": 171.61820353000002,
+      "m09": 174.66044144,
+      "m08": 153.66790006000002,
+      "m07": 128.44663932,
+      "m06": 158.40043569,
+      "m05": 157.00043569000002,
+      "m04": 171.39314963,
+      "monthlyChange": 113.61514973666668,
+      "annualChange": 1363.38179684,
+      "growth": 1.958778759157767
+    },
+    "profit": {
+      "avg25": 1.4500763448333334,
+      "m10": 4.18545508825,
+      "m09": 4.2685110360000005,
+      "m08": 3.7476975015000007,
+      "m07": 3.0761659830000005,
+      "m06": 4.22789593575,
+      "m05": 3.8425108922500004,
+      "m04": 4.18232874075,
+      "monthlyChange": 2.7353787434166668,
+      "annualChange": 32.824544921,
+      "growth": 1.886368778556319
+    }
+  },
+  "아이팜코리아": {
+    "name": "아이팜코리아",
+    "revenue": {
+      "avg25": 46.37810377416667,
+      "m10": 120.53834418000001,
+      "m09": 121.76924181000001,
+      "m08": 105.47058412,
+      "m07": 117.27028616,
+      "m06": 104.74161601,
+      "m05": 69.82622735000001,
+      "m04": 62.44165951,
+      "monthlyChange": 74.16024040583335,
+      "annualChange": 889.9228848700002,
+      "growth": 1.5990356304119047
+    },
+    "profit": {
+      "avg25": 0.7594525943541667,
+      "m10": 1.9201039842500003,
+      "m09": 1.94484802225,
+      "m08": 1.71267002325,
+      "m07": 1.9083960910000002,
+      "m06": 1.6723365995000001,
+      "m05": 1.29553325975,
+      "m04": 1.18691906375,
+      "monthlyChange": 1.1606513898958335,
+      "annualChange": 13.927816678750002,
+      "growth": 1.528273652001734
+    }
+  },
+  "유진약품": {
+    "name": "유진약품",
+    "revenue": {
+      "avg25": 57.625714484166664,
+      "m10": 149.43960482,
+      "m09": 140.82820779,
+      "m08": 119.83525388000001,
+      "m07": 147.37003083,
+      "m06": 116.81284486000001,
+      "m05": 78.07045468999999,
+      "m04": 74.12264363,
+      "monthlyChange": 91.81389033583334,
+      "annualChange": 1101.76668403,
+      "growth": 1.5932798605223413
+    },
+    "profit": {
+      "avg25": 0.6556428621041668,
+      "m10": 2.342342854,
+      "m09": 2.1881859927500003,
+      "m08": 1.8825072707500001,
+      "m07": 2.32873039625,
+      "m06": 1.82035041775,
+      "m05": 1.4417142142500001,
+      "m04": 1.2917689377500001,
+      "monthlyChange": 1.6866999918958332,
+      "annualChange": 20.24039990275,
+      "growth": 2.572589574883307
+    }
+  },
+  "이지메디컴": {
+    "name": "이지메디컴",
+    "revenue": {
+      "avg25": 242.89999999999998,
+      "m10": 375.92875872,
+      "m09": 394.88888512,
+      "m08": 369.11689939,
+      "m07": 351.08565568,
+      "m06": 379.70086441,
+      "m05": 217.87,
+      "m04": 238.9,
+      "monthlyChange": 133.02875872000004,
+      "annualChange": 1596.3451046400005,
+      "growth": 0.5476688296418282
+    },
+    "profit": {
+      "avg25": 3.6999999999999997,
+      "m10": 4.77616471,
+      "m09": 4.91850457,
+      "m08": 4.950366359999999,
+      "m07": 4.46765409,
+      "m06": 4.779596230000001,
+      "m05": 2.766917384,
+      "m04": 2.766917384,
+      "monthlyChange": 1.07616471,
+      "annualChange": 12.91397652,
+      "growth": 0.2908553270270271
+    }
+  },
+  "합계": {
+    "name": "합계",
+    "revenue": {
+      "avg25": 804.8803343683333,
+      "m10": 1721.35313073,
+      "m09": 1733.01867286,
+      "m08": 1579.80759848,
+      "m07": 1604.0638243399999,
+      "m06": 1433.7691748400002,
+      "m05": 1134.6351060700001,
+      "m04": 1145.50218715,
+      "monthlyChange": 916.4727963616667,
+      "annualChange": 10997.673556340002,
+      "growth": 1.138644786346918
+    },
+    "profit": {
+      "avg25": 13.622008359208333,
+      "m10": 28.132685188249997,
+      "m09": 27.97997639175,
+      "m08": 26.320985489749997,
+      "m07": 25.99727159075,
+      "m06": 26.586904792750005,
+      "m05": 20.87591438675,
+      "m04": 20.61784141375,
+      "monthlyChange": 14.510676829041666,
+      "annualChange": 174.1281219485,
+      "growth": 1.0652376981719147
+    }
+  }
+};
 const GRADE_GUIDE={
   "거점도매":"S: 95점 이상 / A: 90점 이상 / B: 85점 이상 / C: 80점 이상 / D: 80점 미만",
   "종합도매":"S: 99점 이상 / A: 95점 이상 / B: 90점 이상 / C: 85점 이상 / D: 85점 미만",
@@ -5676,7 +5870,7 @@ async function loadCompanies(filterCoId){
     const coRes=results.filter(r=>uids.includes(r.unit_id));
     html+=`<div class="card">
       <div class="card-t">🏢 ${co.name} <span style="font-weight:400;color:var(--gray-400);font-size:12px;margin-left:6px">${uids.length}개 평가단위</span></div>
-      <div class="tw"><table style="table-layout:fixed;width:100%">
+      <div class="tw"><table class="table-fit-content">
         <colgroup>
           <col style="width:28%">
           <col style="width:13%">
@@ -6827,10 +7021,10 @@ function renderSidebarCompanyLogo(user){
   el.classList.toggle("company-logo-fallback",!src);
   el.innerHTML=src?`<img src="${src}" alt="${group} 로고">`:String(group).slice(0,2);
 }
-function spRowHtml(r,bold){
+function spRowHtml(r,bold,group=false){
   const b=bold?"font-weight:800":"";
-  const revDelta=spDeltaVs25(r.revenue,"m10");
-  const profitDelta=spDeltaVs25(r.profit);
+  const revDelta=group?r.revenue.monthlyChange:spDeltaVs25(r.revenue,"m10");
+  const profitDelta=group?r.profit.monthlyChange:spDeltaVs25(r.profit);
   const nameHtml=bold?`<span>${r.name}</span>`:`${companyLogoHtml(r.group||r.name)}<span>${r.name}</span>`;
   return `
     <tr style="${b?'background:var(--gray-50);'+b:''}">
@@ -6845,6 +7039,7 @@ function spRowHtml(r,bold){
       <td>${fmtEok(r.profit.m07)}</td>
       <td>${fmtEok(r.profit.m08)}</td>
       <td><b>${fmtEok(r.profit.m09)}</b></td>
+      ${group?`<td><b>${fmtEok(r.profit.m10)}</b></td>`:""}
       ${spDeltaHtml(profitDelta)}
     </tr>`;
 }
@@ -6854,16 +7049,16 @@ function renderSalesProfitPanel(){
   const isAdmin=!!(S.user&&S.user.role==="admin");
   panel.style.display=isAdmin?"":"none";
   if(!isAdmin)return;
-  const D=SALES_PROFIT_DATA, t=D.total;
+  const D=SALES_PROFIT_DATA, t=PARTNER_GROUP_FINANCIALS["합계"];
   const revVs25=(t.revenue.avg25)?((t.revenue.m10-t.revenue.avg25)/t.revenue.avg25):null;
-  const profitVs25=(t.profit.avg25)?((t.profit.m09-t.profit.avg25)/t.profit.avg25):null;
+  const profitVs25=(t.profit.avg25)?((t.profit.m10-t.profit.avg25)/t.profit.avg25):null;
   document.getElementById("sp-25-revenue").textContent=fmtEok(t.revenue.avg25);
   document.getElementById("sp-25-profit").textContent=fmtEok(t.profit.avg25);
   document.getElementById("sp-26-revenue").textContent=fmtEok(t.revenue.m10);
   document.getElementById("sp-26-revenue-badge").textContent="25년평균 대비 "+fmtPctSigned(revVs25);
-  document.getElementById("sp-26-profit").textContent=fmtEok(t.profit.m09);
+  document.getElementById("sp-26-profit").textContent=fmtEok(t.profit.m10);
   document.getElementById("sp-26-profit-badge").textContent="25년평균 대비 "+fmtPctSigned(profitVs25);
-  document.getElementById("sp-26-yearly").textContent=fmtEok(t.profit.yearlyEst26);
+  document.getElementById("sp-26-yearly").textContent=fmtEok(t.profit.annualChange);
   document.getElementById("sp-26-yearly-badge").textContent="25년 대비 "+fmtPctSigned(t.profit.growth);
 
   // group selector options (populate once)
@@ -6878,14 +7073,14 @@ function renderSalesProfitPanel(){
 
   // group table (합계 first computed via aggregateGroup, tied to total)
   const groupTbody=document.getElementById("sp-group-tbody");
-  const groupRows=SP_GROUP_ORDER.map(g=>spRowHtml(aggregateGroup(g),false)).join("");
-  const groupTotalRow=spRowHtml(t,true);
+  const groupRows=SP_GROUP_ORDER.map(g=>spRowHtml(PARTNER_GROUP_FINANCIALS[g],false,true)).join("");
+  const groupTotalRow=spRowHtml(t,true,true);
   groupTbody.innerHTML=groupRows+groupTotalRow;
 
   // location table
   const tbody=document.getElementById("sp-tbody");
   const dataRows=D.rows.map(r=>spRowHtml(r,false)).join("");
-  const totalRow=spRowHtml(t,true);
+  const totalRow=spRowHtml(D.total,true);
   tbody.innerHTML=dataRows+totalRow;
 
   renderSalesProfitCharts();
@@ -6894,8 +7089,8 @@ let _spCharts={};
 function renderSalesProfitCharts(){
   if(!window.Chart)return;
   const groupSel=document.getElementById("sp-chart-group")?.value||"__ALL__";
-  const entity=(groupSel==="__ALL__")?SALES_PROFIT_DATA.total:aggregateGroup(groupSel);
-  const labels=["25년평균","4월","5월","6월","7월","8월","9월"];
+  const entity=(groupSel==="__ALL__")?PARTNER_GROUP_FINANCIALS["합계"]:PARTNER_GROUP_FINANCIALS[groupSel];
+  const labels=["25년평균","4월","5월","6월","7월","8월","9월","10월"];
   const specs=[
     {id:"sp-rev-chart",metric:"revenue",color:"#0E4C92",fmt:fmtEok},
     {id:"sp-profit-chart",metric:"profit",color:"#0E9070",fmt:fmtEok},
@@ -6904,8 +7099,8 @@ function renderSalesProfitCharts(){
     const canvas=document.getElementById(sp.id);
     if(!canvas)return;
     const keys=["avg25","m04","m05","m06","m07","m08","m09"];
-    const chartLabels=sp.metric==="revenue"?[...labels,"10월"]:labels;
-    if(sp.metric==="revenue")keys.push("m10");
+    const chartLabels=labels;
+    keys.push("m10");
     const series=keys.map(k=>entity[sp.metric][k]);
     const baseline=entity[sp.metric].avg25;
     if(_spCharts[sp.id])_spCharts[sp.id].destroy();
