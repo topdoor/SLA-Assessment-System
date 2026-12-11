@@ -2815,7 +2815,7 @@ const BASIC_ITEM_NAMES=["배송관리","반품관리","재고관리","품질관�
   "정보제공·데이터 연계(DCM)","권역 외 유통","권역 커버리지",
   "구색","재고금액","반품","품절","데이터 공유"];
 function isClaimItemRow(r){return CLAIM_ITEM_NAMES.includes(r.item_name)||!!canonicalClaimItemName(r.item_name||"");}
-function isBasicItemRow(r){return !isClaimItemRow(r)&&!!r.item_name&&r.score!==""&&!isNaN(parseFloat(r.score));}
+function isBasicItemRow(r){return !isClaimItemRow(r)&&!!r.item_name&&!isSummaryTotalDetailRow(r)&&((r.score!==""&&!isNaN(parseFloat(r.score)))||!!vcWorkbookResult(r.eval_month,r.eval_type,r.unit_id)?.items[r.item_name]);}
 
 // ── DCM(데이터 연계) 미연동 상세 ──
 // "DCM미연동 리스트.csv"를 구글시트에 "DCM미연동" 탭으로 추가하면 그 데이터를 그대로 씁니다.
@@ -4591,7 +4591,7 @@ function isSummaryTotalDetailRow(row){
   const r=normalizeRow(row||{});
   const it=cleanKey(r.item_name||r.item||"");
   // 과거에 상세 시트에 적재된 총점 요약행은 개별 평가항목이 아니므로 합산에서 제외합니다.
-  return !!r._from_monthly_summary || it.includes("월별평가결과총점") || it.includes("실적총점") || it.includes("최종총점") || it==="총점";
+  return !!r._from_monthly_summary || it.includes("월별평가결과총점") || it.includes("실적총점") || it.includes("최종총점") || it==="총점" || it==="엑셀확정총점";
 }
 function buildMonthlyResultsFromDetails(rows){
   const map=new Map();
@@ -4609,6 +4609,7 @@ function buildMonthlyResultsFromDetails(rows){
 
   // 개별 항목만 합산하며 과거 총점 요약행은 사용하지 않습니다.
   grouped.forEach((list,key)=>{
+    registerVcWorkbookResult(list);
     list.forEach(r=>{
       if(isSummaryTotalDetailRow(r))return;
       const ch=normalizeEvalType(r.eval_type || (UNITS.find(u=>u.id===r.unit_id)||{}).ch);
@@ -4635,6 +4636,9 @@ function buildMonthlyResultsFromDetails(rows){
   });
 
   return Array.from(map.values()).map(r=>{
+    const source=vcWorkbookResult(r.eval_month,r.eval_type,r.unit_id);
+    if(source)return normalizeRow({...r,total_score:source.total_score,max_score:95,
+      achievement_rate:+(source.total_score/95*100).toFixed(1),grade:source.grade});
     const rawTotal=parseFloat((r.total_score||0).toFixed(1));
     const rawMax=parseFloat((r.max_score||0).toFixed(1));
     const exp=expectedMaxForEvalType(r.eval_type);
@@ -4722,15 +4726,32 @@ const VC_OCTOBER_RESULTS={
   W022:{total_score:84,grade:"B",items:{"구색":"B","품절":"C","재고금액":"S","반품":"A"}},
   W023:{total_score:86,grade:"B",items:{"구색":"B","품절":"B","재고금액":"S","반품":"A"}},
 };
-function vcOctoberResult(month,channel,unitId){
-  return month==="2026-10"&&channel==="VC"?VC_OCTOBER_RESULTS[unitId]:undefined;
+const VC_WORKBOOK_RESULTS={"2026-10":VC_OCTOBER_RESULTS};
+function vcWorkbookResult(month,channel,unitId){
+  return channel==="VC"?VC_WORKBOOK_RESULTS[monthKey(month)]?.[unitId]:undefined;
+}
+function registerVcWorkbookResult(rows){
+  const totalRow=rows.find(r=>r.eval_type==="VC"&&cleanKey(r.item_name)==="엑셀확정총점");
+  if(!totalRow)return;
+  const score=parseFloat(totalRow.score), max=parseFloat(totalRow.max_score);
+  const grade=String(totalRow.reason||"").match(/원본\s+([SABCD])등급/)?.[1];
+  const items={};
+  rows.forEach(r=>{
+    if(["구색","품절","재고금액","반품"].includes(r.item_name)){
+      const g=String(r.reason||"").match(/원본\s+([SABCD])등급/)?.[1];
+      if(g)items[r.item_name]=g;
+    }
+  });
+  if(!Number.isFinite(score)||max!==95||score<0||score>max||!grade||Object.keys(items).length!==4)return;
+  const month=monthKey(totalRow.eval_month);
+  (VC_WORKBOOK_RESULTS[month]||(VC_WORKBOOK_RESULTS[month]={}))[totalRow.unit_id]={total_score:score,grade,items};
 }
 function vcWorkbookReason(reason){
   return String(reason||"").replace(/\s*[·,]\s*원본\s+\w+등급.*$/,"")||"—";
 }
 function reconcileGradeAndRate_(rows){
   return (rows||[]).map(r=>{
-    const source=vcOctoberResult(r.eval_month,r.eval_type,r.unit_id);
+    const source=vcWorkbookResult(r.eval_month,r.eval_type,r.unit_id);
     if(source && !isPendingRow(r)){
       // 엑셀 배점 합계: 구색 30, 품절 25, 재고금액 15, 반품 25.
       const max=95;
@@ -5117,9 +5138,9 @@ async function renderMyEvalSections(prevResults){
       const itemCellsHtml=itemNames.map(n=>{
         const item=(detailByUnit[r.unit_id]||[]).find(d=>d.item_name===n);
         const sc=item?parseFloat(item.score):NaN, mx=item?parseFloat(item.max_score):NaN;
+        const source=vcWorkbookResult(r.eval_month,ch,r.unit_id);
+        if(item&&source?.items[n])return `<td style="text-align:center"><div>${vcItemRateText(item)}</div>${gb(source.items[n])}</td>`;
         if(!item||isNaN(sc)||isNaN(mx)||mx===0)return `<td style="text-align:center;color:var(--gray-300)">—</td>`;
-        const source=vcOctoberResult(r.eval_month,ch,r.unit_id);
-        if(source)return `<td style="text-align:center"><div>${vcItemRateText(item)}</div>${gb(source.items[n])}</td>`;
         const rate=ch==="VC"?vcItemRateText(item):(sc/mx*100).toFixed(1)+"%";
         return `<td style="text-align:center"><div>${rate}</div><div style="font-size:10px;color:var(--gray-400);margin-top:1px">${fs(sc)}/${fs(mx)}</div></td>`;
       }).join("");
@@ -5256,7 +5277,7 @@ async function openDetail(uid,evalType,month,fromPage){
 
     // showDetail: 고객 클레임 항목처럼 원본 클레임 DB 조회(상세 🔍 버튼)가 가능한 행인지 여부.
     // 감점사유 칸 자체는 이제 기본 운영/고객 클레임 모든 항목에 공통으로 표시합니다.
-    const vcSource=vcOctoberResult(month,evalType,uid);
+    const vcSource=vcWorkbookResult(month,evalType,uid);
     function makeRow(row, showDetail){
       const ded = parseFloat(row.score)<parseFloat(row.max_score);
       const dcmClickable = !!DCM_UNIT_NAME_MAP[uid] && isDcmRow(row.item_name);
@@ -7691,16 +7712,16 @@ async function loadReport(){
 
   const detailMap={};
   (details||[]).forEach(d=>{
-    if(!d.unit_id||!d.item_name)return;
+    if(!d.unit_id||!d.item_name||isSummaryTotalDetailRow(d))return;
     const sc=parseFloat(d.score),mx=parseFloat(d.max_score);
-    if(isNaN(sc)||isNaN(mx))return;
+    if((isNaN(sc)&&!vcWorkbookResult(d.eval_month,d.eval_type,d.unit_id)?.items[d.item_name])||isNaN(mx))return;
     (detailMap[d.unit_id]||(detailMap[d.unit_id]={}))[d.item_name]={score:sc,max:mx,reason:d.reason||""};
   });
   const prevDetailMap={};
   (prevDetails||[]).forEach(d=>{
-    if(!d.unit_id||!d.item_name)return;
+    if(!d.unit_id||!d.item_name||isSummaryTotalDetailRow(d))return;
     const sc=parseFloat(d.score),mx=parseFloat(d.max_score);
-    if(isNaN(sc)||isNaN(mx))return;
+    if((isNaN(sc)&&!vcWorkbookResult(d.eval_month,d.eval_type,d.unit_id)?.items[d.item_name])||isNaN(mx))return;
     (prevDetailMap[d.unit_id]||(prevDetailMap[d.unit_id]={}))[d.item_name]={score:sc,max:mx,reason:d.reason||""};
   });
   const prevRowsByKey={};
@@ -7821,7 +7842,7 @@ function rpDetailRow(item,evalType,withReason,source){
 function rpChannelBlock(r, ch, detailMap, prevDetailMap, prevRow, showName){
   const uid=r.unit_id;
   const items=rpUnitItems(uid,detailMap);
-  const vcSource=vcOctoberResult(r.eval_month,ch,uid);
+  const vcSource=vcWorkbookResult(r.eval_month,ch,uid);
   // 예전에는 VC만 감점사유 열을 뺐지만, VC 항목(구색/재고금액/반품/데이터 공유)도
   // ITEM_META에 기준값이 있어 다른 채널과 동일하게 사유 문구를 만들 수 있으므로 통일합니다.
   const withReason=true;
