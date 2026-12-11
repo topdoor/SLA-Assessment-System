@@ -5513,6 +5513,7 @@ async function loadImp(){
   S.imps=imps;
 
   const ded=details.filter(d=>
+    !isSummaryTotalDetailRow(d)&&
     !isNaN(parseFloat(d.score))&&
     !isNaN(parseFloat(d.max_score))&&
     parseFloat(d.score)<parseFloat(d.max_score)
